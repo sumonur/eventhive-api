@@ -30,6 +30,7 @@ The API supports user registration and login, organizer-managed events, attendee
 
 ## Project Structure
 
+```text
 src/
 ├── app.ts                         # Express setup and server startup
 ├── config/
@@ -40,6 +41,7 @@ src/
     ├── users/                     # Registration and login
     ├── events/                    # Event CRUD and search
     └── bookings/                  # Ticket booking, listing, and cancellation
+```
 
 ## Prerequisites
 
@@ -51,21 +53,28 @@ src/
 
 1. Clone the repository:
 
-   bash
+   ```bash
    git clone https://github.com/sumonur/eventhive-api.git
+   ```
 
 2. Install dependencies:
 
+   ```bash
    npm install
+   ```
 
 3. Create a `.env` file in the project root:
 
-DATABASE_URL=postgresql://neondb_owner:npg_cwBbHftEx3d8@ep-dark-sea-bik276t7-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require
-JWT_SECRET=abcd1234
+   ```env
+    DATABASE_URL=postgresql://neondb_owner:npg_cwBbHftEx3d8@ep-dark-sea-bik276t7-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require
+    JWT_SECRET=abcd1234
+   ```
 
 4. Start the server:
 
+   ```bash
    npm run dev
+   ```
 
 The server runs at `http://localhost:3000`. Database tables are created automatically during startup.
 
@@ -122,11 +131,15 @@ The server runs at `http://localhost:3000`. Database tables are created automati
 
 The base URL is:
 
+```text
 http://localhost:3000
+```
 
 Protected routes require an `Authorization` header:
 
+```http
 Authorization: Bearer <jwt-token>
+```
 
 ### Authentication
 
