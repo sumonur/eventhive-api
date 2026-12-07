@@ -6,13 +6,14 @@ The API supports user registration and login, organizer-managed events, attendee
 
 ## Features
 
-- JWT-based authentication
+- JWT-based authentication with configurable expiration
 - Separate `attendee` and `organizer` roles
 - PostgreSQL database tables initialized automatically
 - Event creation, update, deletion, listing, search, and detail retrieval
 - Organizer ownership checks
 - Ticket booking and cancellation
 - Transactional seat and booking updates
+- Protection against SQL injection through parameterized PostgreSQL queries
 - Prevention of duplicate email registration
 - Protection against booking an organizer's own event
 - Protection against booking or cancelling passed events
@@ -66,8 +67,10 @@ src/
 3. Create a `.env` file in the project root:
 
    ```env
-   DATABASE_URL=postgresql://username:password@host/database?sslmode=require
-   JWT_SECRET=replace-with-a-long-random-secret
+   DATABASE_URL=postgresql://username:password@host:5432/database
+   JWT_SECRET=replace-with-a-strong-secret
+   JWT_EXPIRES_IN=1d
+   PORT=3000
    ```
 
 4. Start the server:
@@ -76,7 +79,7 @@ src/
    npm run dev
    ```
 
-The server runs at `http://localhost:3000`. Database tables are created automatically during startup.
+The server runs at `http://localhost:<PORT>`. The example uses port `3000`. Database tables are created automatically during startup.
 
 ## Environment Variables
 
@@ -84,6 +87,29 @@ The server runs at `http://localhost:3000`. Database tables are created automati
 | --- | --- | --- |
 | `DATABASE_URL` | Yes | PostgreSQL connection string used by `pg` |
 | `JWT_SECRET` | Yes | Secret used to sign and verify authentication tokens |
+| `JWT_EXPIRES_IN` | Yes | JWT lifetime, for example `1d` or `7d` |
+| `PORT` | No | HTTP server port, default `3000` |
+
+Keep `.env` private and never commit real database credentials or JWT secrets.
+
+## JWT Authentication
+
+After a successful login, the API returns a signed JWT. The token payload contains only the authentication claims required by the application:
+
+```json
+{
+  "id": 1,
+  "role": "attendee"
+}
+```
+
+Send the token with protected requests:
+
+```http
+Authorization: Bearer <jwt-token>
+```
+
+The server verifies the token using `JWT_SECRET`. The `JWT_EXPIRES_IN` value controls the token lifetime.
 
 ## Database Schema
 
@@ -250,9 +276,15 @@ No automated test suite is currently configured. The package's `test` script is 
 
 ## Production Notes
 
-- Configure `DATABASE_URL` and `JWT_SECRET` as environment variables.
-- For Vercel, set both variables in the project's Environment Variables settings and redeploy after changing them. Vercel serves the Express handler from `src/app.ts`.
+- Configure `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `PORT` as environment variables.
 - Use a strong, private JWT secret.
+- Keep database credentials private and restrict database network access.
+- Use parameterized queries for all dynamic SQL values.
 - Run behind a production process manager or container platform.
 - Restrict PostgreSQL network access and use TLS where applicable.
 - Add HTTPS and centralized logging before public deployment.
+
+## Technical Interview Videos
+
+- [Topic 1 - JWT Authentication Flow](https://example.com/viva/topic-1-jwt-authentication-flow)
+- [Topic 2 - SQL Injection & Parameterized Queries](https://example.com/viva/topic-2-sql-injection-parameterized-queries)

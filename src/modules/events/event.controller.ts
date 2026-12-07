@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { eventService, type EventUpdates } from './event.service.js';
+import { eventService, type EventUpdates } from './event.service';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);

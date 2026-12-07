@@ -1,5 +1,5 @@
 import type { PoolClient, QueryResultRow } from 'pg';
-import { pool } from '../../config/db.js';
+import { pool } from '../../config/db';
 
 interface EventRecord extends QueryResultRow {
     id: number;

@@ -1,6 +1,6 @@
-import { pool } from "../../config/db.js";
+import { pool } from "../../config/db";
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
+import jwt, { type SignOptions } from 'jsonwebtoken';
 
 const createUser = async (payload: any) => {
     const { name, email, password, role } = payload;
@@ -64,19 +64,23 @@ const createUser = async (payload: any) => {
         }
 
         const jwtSecret = process.env.JWT_SECRET;
+        const jwtExpiresIn = process.env.JWT_EXPIRES_IN || "7d";
 
         if (!jwtSecret) {
             throw new Error("JWT_SECRET is not configured");
         }
+
+        const signOptions = {
+            expiresIn: jwtExpiresIn
+        } as SignOptions;
         
         const token = jwt.sign(
             {
                 id: user.id,
-                email: user.email,
                 role: user.role
             },
             jwtSecret,
-            { expiresIn: "1d" }
+            signOptions
         );
         
         return {

@@ -1,5 +1,5 @@
 import type { PoolClient, QueryResultRow } from 'pg';
-import { pool } from '../../config/db.js';
+import { pool } from '../../config/db';
 
 interface BookingRecord extends QueryResultRow {
     id: number;

@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { authenticate } from '../../middleware/auth.middleware.js';
-import { bookingController } from './booking.controller.js';
+import { authenticate } from '../../middleware/auth.middleware';
+import { bookingController } from './booking.controller';
 
 const router = Router();
 

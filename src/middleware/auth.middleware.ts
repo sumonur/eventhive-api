@@ -3,7 +3,6 @@ import jwt from 'jsonwebtoken';
 
 export interface AuthenticatedUser {
     id: number;
-    email: string;
     role: string;
 }
 
@@ -42,7 +41,6 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
         if (
             typeof decoded === 'string' ||
             typeof decoded.id !== 'number' ||
-            typeof decoded.email !== 'string' ||
             typeof decoded.role !== 'string'
         ) {
             return res.status(401).json({
@@ -53,7 +51,6 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
 
         req.user = {
             id: decoded.id,
-            email: decoded.email,
             role: decoded.role
         };
 
