@@ -1,4 +1,4 @@
-import app, { initializeDatabase } from './app';
+import app, { initializeDatabase } from './app.js';
 
 const startServer = async (): Promise<void> => {
     try {

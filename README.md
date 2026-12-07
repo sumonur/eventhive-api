@@ -66,8 +66,8 @@ src/
 3. Create a `.env` file in the project root:
 
    ```env
-    DATABASE_URL=postgresql://neondb_owner:npg_cwBbHftEx3d8@ep-dark-sea-bik276t7-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=false&channel_binding=require
-    JWT_SECRET=abcd1234
+   DATABASE_URL=postgresql://username:password@host/database?sslmode=require
+   JWT_SECRET=replace-with-a-long-random-secret
    ```
 
 4. Start the server:

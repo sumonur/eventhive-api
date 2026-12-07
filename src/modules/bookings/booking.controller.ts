@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { bookingService } from './booking.service';
+import { bookingService } from './booking.service.js';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
     typeof value === 'object' && value !== null && !Array.isArray(value);
