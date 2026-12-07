@@ -251,6 +251,7 @@ No automated test suite is currently configured. The package's `test` script is 
 ## Production Notes
 
 - Configure `DATABASE_URL` and `JWT_SECRET` as environment variables.
+- For Vercel, set both variables in the project's Environment Variables settings and redeploy after changing them. Vercel serves the Express handler from `src/app.ts`.
 - Use a strong, private JWT secret.
 - Run behind a production process manager or container platform.
 - Restrict PostgreSQL network access and use TLS where applicable.
