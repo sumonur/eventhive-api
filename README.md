@@ -289,5 +289,5 @@ No automated test suite is currently configured. The package's `test` script is 
 
 ## Technical Interview Videos
 
-- [Topic 1 - JWT Authentication Flow](https://drive.google.com/file/d/1MlGyqrn2y3Z-7v1phWTTO5KE7frKtwwm/view?usp=sharing)
-- [Topic 2 - SQL Injection & Parameterized Queries](https://drive.google.com/file/d/1jDzGneCnGL5teJnAfE9MnMMFcEaV1CPv/view?usp=sharing)
+- <a href="https://drive.google.com/file/d/1MlGyqrn2y3Z-7v1phWTTO5KE7frKtwwm/view?usp=sharing" target="_blank" rel="noopener noreferrer">Topic 1 - JWT Authentication Flow</a>
+- <a href="https://drive.google.com/file/d/1jDzGneCnGL5teJnAfE9MnMMFcEaV1CPv/view?usp=sharing" target="_blank" rel="noopener noreferrer">Topic 2 - SQL Injection &amp; Parameterized Queries</a>
