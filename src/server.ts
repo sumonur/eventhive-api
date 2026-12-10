@@ -3,8 +3,9 @@ import app, { initializeDatabase } from './app.js';
 const startServer = async (): Promise<void> => {
     try {
         await initializeDatabase();
-        app.listen(3000, () => {
-            console.log('Server running at http://localhost:3000/');
+        const port = Number(process.env.PORT || 3000);
+        app.listen(port, () => {
+            console.log(`Server running at http://localhost:${port}/`);
         });
     } catch (error) {
         console.error('Failed to initialize PostgreSQL database:', error);

@@ -269,22 +269,25 @@ Errors normally use:
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the TypeScript server in watch mode |
+| `npm run build` | Build the application and local server into `dist` |
+| `npm start` | Start the built local server |
 | `npx tsc --noEmit` | Type-check the project |
-| `npx tsc` | Compile the project to `dist` |
 
 No automated test suite is currently configured. The package's `test` script is a placeholder.
 
 ## Production Notes
 
-- Configure `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `PORT` as environment variables.
+- For Vercel, set `DATABASE_URL`, `JWT_SECRET`, and `JWT_EXPIRES_IN` in the project's Environment Variables before deploying. `vercel.json` routes requests to the Express handler in `src/app.ts`; `src/server.ts` is for running the app locally.
+- The Vercel `builds` configuration means Build and Development Settings in the Vercel dashboard are ignored. The CLI warning about this is informational.
+- For non-Vercel deployments, run `npm run build` followed by `npm start`, and configure `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `PORT`.
 - Use a strong, private JWT secret.
 - Keep database credentials private and restrict database network access.
 - Use parameterized queries for all dynamic SQL values.
-- Run behind a production process manager or container platform.
+- Run non-Vercel deployments behind a production process manager or container platform.
 - Restrict PostgreSQL network access and use TLS where applicable.
 - Add HTTPS and centralized logging before public deployment.
 
 ## Technical Interview Videos
 
-- [Topic 1 - JWT Authentication Flow](https://example.com/viva/topic-1-jwt-authentication-flow)
-- [Topic 2 - SQL Injection & Parameterized Queries](https://example.com/viva/topic-2-sql-injection-parameterized-queries)
+- [Topic 1 - JWT Authentication Flow](https://drive.google.com/file/d/1MlGyqrn2y3Z-7v1phWTTO5KE7frKtwwm/view?usp=sharing)
+- [Topic 2 - SQL Injection & Parameterized Queries](https://drive.google.com/file/d/1jDzGneCnGL5teJnAfE9MnMMFcEaV1CPv/view?usp=sharing)
